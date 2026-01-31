@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Quiet Spring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(120deg,#ffe6f0,#fff7e6,#e6fff4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Card */
+.card{
+    width:340px;
+    background:#fff;
+    padding:25px;
+    border-radius:22px;
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+    text-align:center;
+    position:relative;
+    z-index:5;
+}
+
+/* Steps */
+.step{display:none}
+.step.active{display:block}
+
+h1{color:#e6397f;margin-bottom:8px}
+p{color:#555}
+
+/* Buttons */
+.btn{
+    display:block;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#ff4d6d,#ff8fab);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+    text-decoration:none;
+}
+
+/* Game */
+.game{
+    width:100%;
+    height:220px;
+    background:#fff0f6;
+    border-radius:16px;
+    position:relative;
+    overflow:hidden;
+}
+.flower{
+    position:absolute;
+    font-size:34px;
+    cursor:pointer;
+}
+
+/* 🎈 Balloons */
+.balloon{
+    position:absolute;
+    font-size:30px;
+    animation:fly 6s linear infinite;
+}
+@keyframes fly{
+    from{transform:translateY(100vh)}
+    to{transform:translateY(-20vh)}
+}
+
+/* 🌙 Moon */
+.moon{
+    width:80px;
+    height:80px;
+    background:#fff;
+    border-radius:50%;
+    margin:15px auto;
+    box-shadow:0 0 40px rgba(255,255,255,.8);
+}
+
+/* ✨ Lights */
+.light{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    animation:blink 1s infinite;
+}
+@keyframes blink{
+    50%{opacity:.3}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- STEP 1 -->
+<div class="step active" id="s1">
+    <h1>Hi, Mun! 🌸</h1>
+    <p>How are you?</p>
+    <button class="btn" onclick="go(2)">Alhamdulillah</button>
+    <a class="btn" href="tel:+8801790764297">Not fine</a>
+</div>
+
+<!-- STEP 2 : GAME -->
+<div class="step" id="s2">
+    <h1>Let’s play a game 🎮</h1>
+    <p><strong>Catch the flower 🌸</strong></p>
+    <div class="game" id="game"></div>
+</div>
+
+<!-- STEP 3 : CELEBRATION -->
+<div class="step" id="s3">
+    <h1>Happy Birthday, Mun 🎉</h1>
+    <p>May your day shine bright like the moon ✨</p>
+</div>
+
+<!-- STEP 4 : MOON -->
+<div class="step" id="s4">
+    <div class="moon"></div>
+    <h1>Your Presence Feels like The Spring </h1>
+    <button class="btn" onclick="go(5)">Next 💌</button>
+</div>
+
+<!-- STEP 5 : FINAL WISH -->
+<div class="step" id="s5">
+    <h1>For You 🌸</h1>
+    <p>
+        May your life be beautiful,<br>
+        your heart calm,<br>
+        your path full of light.<br><br>
+        May success meet you kindly,<br>
+        and peace never leave you. <br>
+	Smile Please!!!
+    </p>
+</div>
+
+</div>
+
+<script>
+function go(n){
+    document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+
+    if(n===2) startGame();
+    if(n===3) celebration();
+}
+
+/* GAME LOGIC */
+const game=document.getElementById('game');
+let flower;
+
+function startGame(){
+    game.innerHTML='';
+    flower=document.createElement('div');
+    flower.className='flower';
+    flower.innerHTML='🌸';
+    game.appendChild(flower);
+    moveFlower();
+    setInterval(moveFlower,700);
+
+    flower.onclick=()=>{
+        go(3);
+        setTimeout(()=>go(4),3000);
+    };
+}
+function moveFlower(){
+    if(!flower) return;
+    flower.style.left=Math.random()*(game.clientWidth-40)+'px';
+    flower.style.top=Math.random()*(game.clientHeight-40)+'px';
+}
+
+/* 🎈 Celebration */
+function celebration(){
+    for(let i=0;i<10;i++){
+        const b=document.createElement('div');
+        b.className='balloon';
+        b.innerHTML='🎈';
+        b.style.left=Math.random()*100+'%';
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),6000);
+    }
+    for(let i=0;i<15;i++){
+        const l=document.createElement('div');
+        l.className='light';
+        l.style.background=['#ff4d6d','#ffd166','#06d6a0'][i%3];
+        l.style.left=Math.random()*100+'%';
+        l.style.top=Math.random()*100+'%';
+        document.body.appendChild(l);
+        setTimeout(()=>l.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
